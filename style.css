@@ -1,0 +1,636 @@
+:root {
+    --bg: #fffaf5;
+    --bg-alt: #ffffff;
+    --text: #2b1d14;
+    --text-muted: #7a6656;
+    --accent: #e07a2f;
+    --accent-dark: #b85e1a;
+    --border: #ead9c9;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 16px rgba(43, 29, 20, 0.08);
+}
+
+body.dark {
+    --bg: #1b1512;
+    --bg-alt: #241c17;
+    --text: #f3e9df;
+    --text-muted: #b9a897;
+    --accent: #f0954a;
+    --accent-dark: #d97a30;
+    --border: #3a2d24;
+    --card-bg: #2a211b;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+section {
+    padding: 4rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.logo-icon {
+    font-size: 1.6rem;
+}
+
+.nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s;
+}
+
+.nav a:hover {
+    color: var(--accent);
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+.theme-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.theme-toggle:hover {
+    transform: rotate(20deg) scale(1.1);
+    background: var(--border);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(224, 122, 47, 0.35);
+}
+
+.btn-book {
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    width: 100%;
+}
+
+.btn-book:hover {
+    background: var(--accent);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-emoji {
+    font-size: 12rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* ---------- Advantages ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(43, 29, 20, 0.15);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* ---------- Filters ---------- */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.filter-btn {
+    padding: 0.6rem 1.4rem;
+    border: 2px solid var(--border);
+    background: var(--bg-alt);
+    color: var(--text);
+    border-radius: 999px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+/* ---------- Masterclasses ---------- */
+.masterclasses {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.masterclass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: transform 0.3s, box-shadow 0.3s, opacity 0.3s;
+}
+
+.masterclass-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(43, 29, 20, 0.15);
+}
+
+.masterclass-card.hidden {
+    display: none;
+}
+
+.mc-badge {
+    align-self: flex-start;
+    background: var(--border);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.mc-chef,
+.mc-date {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.mc-price {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin-top: auto;
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 1.5rem;
+    display: none;
+}
+
+.empty-message.visible {
+    display: block;
+}
+
+/* ---------- Chefs ---------- */
+.chefs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.chef-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+}
+
+.chef-card:hover {
+    transform: scale(1.04);
+}
+
+.chef-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 16px;
+  border: 3px solid #f0e6d2;        /* светлая рамка */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* мягкая тень */
+}
+
+
+.chef-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ---------- Booking form ---------- */
+.booking-form {
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(224, 122, 47, 0.15);
+}
+
+.form-group input.invalid,
+.form-group select.invalid {
+    border-color: #d33;
+}
+
+.error {
+    color: #d33;
+    font-size: 0.85rem;
+    min-height: 1.2em;
+}
+
+.form-success {
+    text-align: center;
+    color: #2e8b57;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    display: none;
+}
+
+.form-success.visible {
+    display: block;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    padding: 3rem 1.5rem;
+    background: var(--bg-alt);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+}
+
+.footer h3 {
+    color: var(--text);
+    margin-bottom: 0.75rem;
+}
+
+/* ---------- Modal ---------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 200;
+}
+
+.modal.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 420px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    transform: translateY(20px);
+    transition: transform 0.3s;
+}
+
+.modal.open .modal-content {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: color 0.3s, transform 0.3s;
+}
+
+.modal-close:hover {
+    color: var(--accent);
+    transform: rotate(90deg);
+}
+
+.modal-content h2 {
+    text-align: left;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.modal-content p {
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+}
+
+/* ---------- Адаптивность ---------- */
+@media (max-width: 768px) {
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero-emoji {
+        font-size: 7rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    section {
+        padding: 2.5rem 1rem;
+    }
+
+    .booking-form {
+        padding: 1.5rem;
+    }
+}
+.card.hidden {
+  display: none;
+}
+/* ===== Адаптив: секция шефов ===== */
+@media (max-width: 768px) {
+  .chefs {
+    padding: 40px 16px;          /* меньше отступы по бокам */
+  }
+
+  .chefs h2 {
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .chefs-grid {
+    display: grid;
+    grid-template-columns: 1fr;   /* одна колонка на телефоне */
+    gap: 20px;
+  }
+
+  .chef-card {
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .chef-avatar {
+    width: 80px;                  /* чуть меньше фото на телефоне */
+    height: 80px;
+    margin: 0 auto 12px;
+  }
+
+  .chef-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+  }
+
+  .chef-card p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+}
+/* ===== Адаптив: мастер-классы ===== */
+@media (max-width: 768px) {
+  #masterclasses {
+    display: grid;
+    grid-template-columns: 1fr;   /* одна колонка */
+    gap: 16px;
+    padding: 0 16px;
+  }
+
+  .masterclass-card {
+    padding: 16px;
+  }
+
+  .masterclass-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .mc-chef-photo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .btn-book {
+    width: 100%;                  /* кнопка на всю ширину — удобно нажимать */
+    padding: 12px;
+    font-size: 1rem;
+  }
+}
+/* ===== Адаптив: фильтр кухонь ===== */
+@media (max-width: 768px) {
+  .filters {
+    display: flex;
+    flex-wrap: wrap;              /* кнопки переносятся на новую строку */
+    gap: 8px;
+    justify-content: center;
+    padding: 0 16px;
+    margin-bottom: 20px;
+  }
+
+  .filter-btn {
+    flex: 1 1 auto;               /* кнопки растягиваются по ширине */
+    min-width: 100px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+}
