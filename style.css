@@ -10,7 +10,8 @@
     --shadow: 0 4px 16px rgba(43, 29, 20, 0.08);
 }
 
-body.dark {
+/* Переименовали .dark в .dark-theme, чтобы работала кнопка */
+body.dark-theme {
     --bg: #1b1512;
     --bg-alt: #241c17;
     --text: #f3e9df;
@@ -111,20 +112,37 @@ section {
     width: 100%;
 }
 
-.theme-toggle {
-    background: none;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    width: 42px;
-    height: 42px;
-    font-size: 1.2rem;
-    cursor: pointer;
-    transition: transform 0.3s, background 0.3s;
+/* ---------- Кнопки инструментов (Тема, Язык, Шрифт) ---------- */
+.tools-panel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.theme-toggle:hover {
-    transform: rotate(20deg) scale(1.1);
-    background: var(--border);
+.tool-btn {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+}
+
+.tool-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.font-controls {
+    display: flex;
+    gap: 4px;
 }
 
 /* ---------- Buttons ---------- */
@@ -220,6 +238,10 @@ section {
 .card:hover {
     transform: translateY(-6px);
     box-shadow: 0 12px 28px rgba(43, 29, 20, 0.15);
+}
+
+.card.hidden {
+  display: none;
 }
 
 .card-icon {
@@ -349,10 +371,9 @@ section {
   object-fit: cover;
   display: block;
   margin: 0 auto 16px;
-  border: 3px solid #f0e6d2;        /* светлая рамка */
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* мягкая тень */
+  border: 3px solid var(--border);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
-
 
 .chef-card p {
     color: var(--text-muted);
@@ -505,6 +526,41 @@ section {
     color: var(--text-muted);
 }
 
+/* ---------- Размер текста ---------- */
+html.text-small { font-size: 14px; }
+html.text-normal { font-size: 16px; }
+html.text-large { font-size: 18px; }
+
+/* ---------- Кнопка наверх ---------- */
+.to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+  z-index: 999;
+}
+
+.to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.to-top:hover {
+  transform: translateY(-3px);
+  background: var(--accent-dark);
+}
+
 /* ---------- Адаптивность ---------- */
 @media (max-width: 768px) {
     .header {
@@ -517,6 +573,11 @@ section {
         width: 100%;
         justify-content: center;
         gap: 1rem;
+    }
+    
+    .tools-panel {
+        margin-left: 0;
+        order: 2;
     }
 
     .hero {
@@ -545,218 +606,57 @@ section {
     .booking-form {
         padding: 1.5rem;
     }
+    
+    /* Секция шефов */
+    .chefs {
+        padding: 40px 16px;
+    }
+    .chefs h2 {
+        font-size: 1.6rem;
+        text-align: center;
+        margin-bottom: 24px;
+    }
+    .chefs-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .chef-card {
+        padding: 20px 16px;
+    }
+    .chef-avatar {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 12px;
+    }
+
+    /* Секция мастер-классов */
+    #masterclasses {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 0 16px;
+    }
+    .masterclass-card {
+        padding: 16px;
+    }
+    .btn-book {
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    /* Фильтры */
+    .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        padding: 0 16px;
+        margin-bottom: 20px;
+    }
+    .filter-btn {
+        flex: 1 1 auto;
+        min-width: 100px;
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
 }
-.card.hidden {
-  display: none;
-}
-/* ===== Адаптив: секция шефов ===== */
-@media (max-width: 768px) {
-  .chefs {
-    padding: 40px 16px;          /* меньше отступы по бокам */
-  }
-
-  .chefs h2 {
-    font-size: 1.6rem;
-    text-align: center;
-    margin-bottom: 24px;
-  }
-
-  .chefs-grid {
-    display: grid;
-    grid-template-columns: 1fr;   /* одна колонка на телефоне */
-    gap: 20px;
-  }
-
-  .chef-card {
-    padding: 20px 16px;
-    text-align: center;
-  }
-
-  .chef-avatar {
-    width: 80px;                  /* чуть меньше фото на телефоне */
-    height: 80px;
-    margin: 0 auto 12px;
-  }
-
-  .chef-card h3 {
-    font-size: 1.15rem;
-    margin-bottom: 6px;
-  }
-
-  .chef-card p {
-    font-size: 0.95rem;
-    line-height: 1.4;
-  }
-}
-/* ===== Адаптив: мастер-классы ===== */
-@media (max-width: 768px) {
-  #masterclasses {
-    display: grid;
-    grid-template-columns: 1fr;   /* одна колонка */
-    gap: 16px;
-    padding: 0 16px;
-  }
-
-  .masterclass-card {
-    padding: 16px;
-  }
-
-  .masterclass-card h3 {
-    font-size: 1.1rem;
-  }
-
-  .mc-chef-photo {
-    width: 64px;
-    height: 64px;
-  }
-
-  .btn-book {
-    width: 100%;                  /* кнопка на всю ширину — удобно нажимать */
-    padding: 12px;
-    font-size: 1rem;
-  }
-}
-/* ===== Адаптив: фильтр кухонь ===== */
-@media (max-width: 768px) {
-  .filters {
-    display: flex;
-    flex-wrap: wrap;              /* кнопки переносятся на новую строку */
-    gap: 8px;
-    justify-content: center;
-    padding: 0 16px;
-    margin-bottom: 20px;
-  }
-
-  .filter-btn {
-    flex: 1 1 auto;               /* кнопки растягиваются по ширине */
-    min-width: 100px;
-    padding: 10px 12px;
-    font-size: 0.9rem;
-      /* === ПАНЕЛЬ ИНСТРУМЕНТОВ === */
-.tools-panel {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: 16px;
-}
-
-.tool-btn {
-  background: var(--surface2);
-  border: 1px solid var(--line);
-  color: var(--text);
-  border-radius: var(--r-sm);
-  padding: 6px 10px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 36px;
-}
-
-.tool-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.font-controls {
-  display: flex;
-  gap: 4px;
-}
-
-/* === ТЕМНАЯ ТЕМА === */
-body.dark-theme {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --surface2: #334155;
-  --line: #475569;
-  --line2: #64748b;
-  --primary: #f8fafc;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-hover: #0ea5e9;
-}
-
-/* Карточки и фон в темной теме */
-body.dark-theme .card, 
-body.dark-theme .hero-card, 
-body.dark-theme .acc-item,
-body.dark-theme .stat {
-  background: var(--surface);
-  border-color: var(--line);
-}
-
-body.dark-theme .nav {
-  background: rgba(15, 23, 42, 0.9);
-  border-bottom-color: var(--line);
-}
-
-body.dark-theme .terminal {
-  border-color: var(--line);
-}
-body.dark-theme .acc-body {
-  background: #0f172a;
-}
-body.dark-theme .acc-header:hover {
-  background: var(--surface2);
-}
-
-/* === РАЗМЕР ТЕКСТА === */
-html.text-small { font-size: 14px; }
-html.text-normal { font-size: 16px; }
-html.text-large { font-size: 18px; }
-
-/* === КНОПКА НАВЕРХ === */
-.to-top {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  font-size: 1.2rem;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.3s;
-  z-index: 999;
-}
-
-.to-top.show {
-  opacity: 1;
-  visibility: visible;
-}
-
-.to-top:hover {
-  transform: translateY(-3px);
-  background: var(--accent-hover);
-    /* === ТЕМНАЯ ТЕМА === */
-body.dark-theme {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --surface2: #334155;
-  --line: #475569;
-  --line2: #64748b;
-  --primary: #f8fafc;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --accent: #38bdf8;
-}
-
-body.dark-theme, 
-body.dark-theme .card, 
-body.dark-theme .hero-card, 
-body.dark-theme .acc-item {
-  background-color: var(--bg);
-  color: var(--text);
-}
-
-
-
