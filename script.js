@@ -136,81 +136,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             formSuccess.classList.remove('visible');
         }
-          // ==========================================
-  // НОВЫЕ ФУНКЦИИ: ТЕМА, ЯЗЫК, ШРИФТ, НАВЕРХ
-  // ==========================================
-
-  // 1. Переключение темы
-  var themeBtn = document.getElementById('themeToggle');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function() {
-      document.body.classList.toggle('dark-theme');
-      if (document.body.classList.contains('dark-theme')) {
-        themeBtn.textContent = '☀️';
-        localStorage.setItem('theme', 'dark');
-      } else {
-        themeBtn.textContent = '🌙';
-        localStorage.setItem('theme', 'light');
-      }
-    });
+          
     
-    // Проверяем сохраненную тему при загрузке
-    if (localStorage.getItem('theme') === 'dark') {
-      document.body.classList.add('dark-theme');
-      themeBtn.textContent = '☀️';
-    }
-  }
-
-  // 2. Изменение размера шрифта
-  var currentFontSize = parseInt(localStorage.getItem('fontSize')) || 16;
-  document.documentElement.style.fontSize = currentFontSize + 'px';
-
-  var fontIncBtn = document.getElementById('fontIncrease');
-  var fontDecBtn = document.getElementById('fontDecrease');
-
-  function updateFontSize(change) {
-    var newSize = currentFontSize + change;
-    if (newSize >= 12 && newSize <= 24) {
-      currentFontSize = newSize;
-      document.documentElement.style.fontSize = currentFontSize + 'px';
-      localStorage.setItem('fontSize', currentFontSize);
-    }
-  }
-
-  if (fontIncBtn) fontIncBtn.addEventListener('click', function() { updateFontSize(2); });
-  if (fontDecBtn) fontDecBtn.addEventListener('click', function() { updateFontSize(-2); });
-
-  // 3. Переключение языка (Имитация)
-  // Для реального перевода нужно использовать i18n или JSON-словари. 
-  // Здесь мы просто меняем текст на кнопке и показываем уведомление.
-  var langBtn = document.getElementById('langToggle');
-  if (langBtn) {
-    var isRu = true;
-    langBtn.addEventListener('click', function() {
-      isRu = !isRu;
-      langBtn.textContent = isRu ? 'RU' : 'EN';
-      showToast(isRu ? 'Язык переключен на русский' : 'Language switched to English');
-      // Здесь в будущем можно добавить замену текстов на английские
-    });
-  }
-
-  // 4. Кнопка "Наверх" (если она не была инициализирована ранее)
-  // В вашем старом коде она уже есть, но если вы его переписывали, вот проверка:
-  var toTopBtn = document.getElementById('toTop');
-  if (toTopBtn && !toTopBtn.hasAttribute('data-init')) {
-    toTopBtn.setAttribute('data-init', 'true');
-    
-    window.addEventListener('scroll', function() {
-      if (window.scrollY > 300) {
-        toTopBtn.classList.add('show');
-      } else {
-        toTopBtn.classList.remove('show');
-      }
-    });
-
-    toTopBtn.addEventListener('click', function() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
+  
     });
 });
