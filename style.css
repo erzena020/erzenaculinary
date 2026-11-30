@@ -737,6 +737,30 @@ html.text-large { font-size: 18px; }
 .to-top:hover {
   transform: translateY(-3px);
   background: var(--accent-hover);
+    /* === ТЕМНАЯ ТЕМА === */
+body.dark-theme {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #334155;
+  --line: #475569;
+  --line2: #64748b;
+  --primary: #f8fafc;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+}
+
+body.dark-theme, 
+body.dark-theme .card, 
+body.dark-theme .hero-card, 
+body.dark-theme .acc-item {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body.dark-theme .nav {
+  background: rgba(15, 23, 42, 0.9);
+}
 }
   }
 }
