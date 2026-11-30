@@ -632,5 +632,111 @@ section {
     min-width: 100px;
     padding: 10px 12px;
     font-size: 0.9rem;
+      /* === ПАНЕЛЬ ИНСТРУМЕНТОВ === */
+.tools-panel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 16px;
+}
+
+.tool-btn {
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: var(--r-sm);
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+}
+
+.tool-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.font-controls {
+  display: flex;
+  gap: 4px;
+}
+
+/* === ТЕМНАЯ ТЕМА === */
+body.dark-theme {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #334155;
+  --line: #475569;
+  --line2: #64748b;
+  --primary: #f8fafc;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-hover: #0ea5e9;
+}
+
+/* Карточки и фон в темной теме */
+body.dark-theme .card, 
+body.dark-theme .hero-card, 
+body.dark-theme .acc-item,
+body.dark-theme .stat {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+body.dark-theme .nav {
+  background: rgba(15, 23, 42, 0.9);
+  border-bottom-color: var(--line);
+}
+
+body.dark-theme .terminal {
+  border-color: var(--line);
+}
+body.dark-theme .acc-body {
+  background: #0f172a;
+}
+body.dark-theme .acc-header:hover {
+  background: var(--surface2);
+}
+
+/* === РАЗМЕР ТЕКСТА === */
+html.text-small { font-size: 14px; }
+html.text-normal { font-size: 16px; }
+html.text-large { font-size: 18px; }
+
+/* === КНОПКА НАВЕРХ === */
+.to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+  z-index: 999;
+}
+
+.to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.to-top:hover {
+  transform: translateY(-3px);
+  background: var(--accent-hover);
+}
   }
 }
