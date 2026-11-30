@@ -1,43 +1,65 @@
-document.addEventListener('DOMContentLoaded', function() {
-  // 1. Тема
+// Ждем полной загрузки страницы
+window.addEventListener('load', function() {
+  console.log("Скрипт tools.js загружен!");
+
+  // 1. ТЕМА
   var themeBtn = document.getElementById('themeToggle');
   if (themeBtn) {
-    themeBtn.addEventListener('click', function() {
+    themeBtn.onclick = function() {
+      console.log("Клик по кнопке темы!");
       document.body.classList.toggle('dark-theme');
-      themeBtn.textContent = document.body.classList.contains('dark-theme') ? '☀️' : '🌙';
-    });
+      var isDark = document.body.classList.contains('dark-theme');
+      themeBtn.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    };
+    
+    // Восстановление темы
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-theme');
+      themeBtn.textContent = '☀️';
+    }
+  } else {
+    console.error("Кнопка темы (themeToggle) НЕ НАЙДЕНА в HTML!");
   }
 
-  // 2. Шрифт
+  // 2. ЯЗЫК
+  var langBtn = document.getElementById('langToggle');
+  if (langBtn) {
+    langBtn.onclick = function() {
+      console.log("Клик по кнопке языка!");
+      var isRu = langBtn.textContent === 'RU';
+      langBtn.textContent = isRu ? 'EN' : 'RU';
+      alert(isRu ? 'Язык: Русский' : 'Language: English');
+    };
+  } else {
+    console.error("Кнопка языка (langToggle) НЕ НАЙДЕНА в HTML!");
+  }
+
+  // 3. ШРИФТ
   var fontInc = document.getElementById('fontIncrease');
   var fontDec = document.getElementById('fontDecrease');
-  var currentSize = 16;
+  
+  // Берем сохраненный размер или ставим 16px по умолчанию
+  var currentSize = parseInt(localStorage.getItem('fontSize')) || 16;
+  document.documentElement.style.fontSize = currentSize + 'px';
 
   if (fontInc) {
-    fontInc.addEventListener('click', function() {
+    fontInc.onclick = function() {
       if (currentSize < 24) {
         currentSize += 2;
         document.documentElement.style.fontSize = currentSize + 'px';
+        localStorage.setItem('fontSize', currentSize);
       }
-    });
+    };
   }
+
   if (fontDec) {
-    fontDec.addEventListener('click', function() {
+    fontDec.onclick = function() {
       if (currentSize > 12) {
         currentSize -= 2;
         document.documentElement.style.fontSize = currentSize + 'px';
+        localStorage.setItem('fontSize', currentSize);
       }
-    });
-  }
-
-  // 3. Язык
-  var langBtn = document.getElementById('langToggle');
-  if (langBtn) {
-    var isRu = true;
-    langBtn.addEventListener('click', function() {
-      isRu = !isRu;
-      langBtn.textContent = isRu ? 'RU' : 'EN';
-      alert(isRu ? 'Язык: Русский' : 'Language: English');
-    });
+    };
   }
 });
