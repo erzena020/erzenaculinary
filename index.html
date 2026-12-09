@@ -20,7 +20,7 @@
             <a href="#booking" data-i18n="nav_booking">Запись</a>
         </nav>
         
-        <!-- Панель инструментов -->
+        <!-- Панель инструментов (Кнопки) -->
         <div class="tools-panel">
             <button id="themeToggle" class="tool-btn" title="Сменить тему">🌙</button>
             <button id="langToggle" class="tool-btn" title="Сменить язык">RU</button>
@@ -75,10 +75,7 @@
                 <button class="filter-btn" data-cuisine="russian" data-i18n="filter_russian">Русская</button>
             </div>
 
-            <!-- Карточки оставил без data-i18n, так как они меняются через JS. 
-                 Чтобы их перевести, нужно будет менять логику filter.js -->
             <div class="masterclasses" id="masterclasses">
-                <!-- ... ваши карточки ... -->
                 <article class="masterclass-card" data-cuisine="italian">
                     <div class="mc-badge">Итальянская</div>
                     <h3>Паста своими руками</h3>
@@ -87,7 +84,51 @@
                     <p class="mc-price">2 500 ₽</p>
                     <button class="btn btn-book" data-title="Паста своими руками" data-i18n="btn_book">Записаться</button>
                 </article>
-                <!-- и так далее для остальных карточек... (добавьте data-i18n="btn_book" к кнопкам "Записаться") -->
+
+                <article class="masterclass-card" data-cuisine="japanese">
+                    <div class="mc-badge">Японская</div>
+                    <h3>Суши и роллы</h3>
+                    <p class="mc-chef">Шеф: Баслова Арсуна</p>
+                    <p class="mc-date">📅 16 декабря, 19:00</p>
+                    <p class="mc-price">3 200 ₽</p>
+                    <button class="btn btn-book" data-title="Суши и роллы" data-i18n="btn_book">Записаться</button>
+                </article>
+
+                <article class="masterclass-card" data-cuisine="french">
+                    <div class="mc-badge">Французская</div>
+                    <h3>Круассаны и багеты</h3>
+                    <p class="mc-chef">Шеф: Шарбунаева Дарина</p>
+                    <p class="mc-date">📅 17 декабря, 11:00</p>
+                    <p class="mc-price">2 800 ₽</p>
+                    <button class="btn btn-book" data-title="Круассаны и багеты" data-i18n="btn_book">Записаться</button>
+                </article>
+
+                <article class="masterclass-card" data-cuisine="russian">
+                    <div class="mc-badge">Русская</div>
+                    <h3>Пельмени и вареники</h3>
+                    <p class="mc-chef">Шеф: Багрянцева Дарья</p>
+                    <p class="mc-date">📅 18 декабря, 17:00</p>
+                    <p class="mc-price">2 200 ₽</p>
+                    <button class="btn btn-book" data-title="Пельмени и вареники" data-i18n="btn_book">Записаться</button>
+                </article>
+
+                <article class="masterclass-card" data-cuisine="italian">
+                    <div class="mc-badge">Итальянская</div>
+                    <h3>Пицца в дровяной печи</h3>
+                    <p class="mc-chef">Шеф: Цыбикова Алтана</p>
+                    <p class="mc-date">📅 19 декабря, 18:00</p>
+                    <p class="mc-price">2 700 ₽</p>
+                    <button class="btn btn-book" data-title="Пицца в дровяной печи" data-i18n="btn_book">Записаться</button>
+                </article>
+
+                <article class="masterclass-card" data-cuisine="japanese">
+                    <div class="mc-badge">Японская</div>
+                    <h3>Рамен и бульоны</h3>
+                    <p class="mc-chef">Шеф: Баслова Арсуна</p>
+                    <p class="mc-date">📅 20 декабря, 19:00</p>
+                    <p class="mc-price">3 000 ₽</p>
+                    <button class="btn btn-book" data-title="Рамен и бульоны" data-i18n="btn_book">Записаться</button>
+                </article>
             </div>
 
             <p class="empty-message" id="emptyMessage" data-i18n="empty_msg">Мастер-классов этой кухни пока нет.</p>
@@ -96,7 +137,26 @@
         <section class="chefs" id="chefs">
             <h2 data-i18n="chefs_title">Наши шефы</h2>
             <div class="chefs-grid">
-                <!-- ... карточки шефов (можно оставить без перевода или добавить data-i18n) ... -->
+                <div class="chef-card">
+                    <img class="chef-avatar" src="photo_2026-11-10_19-31-20.jpg" alt="Шеф Цыбикова Алтана">
+                    <h3>Цыбикова Алтана</h3>
+                    <p>Итальянская кухня, 15 лет опыта</p>
+                </div>
+                <div class="chef-card">
+                    <img class="chef-avatar" src="photo_2026-11-11_23-03-54.jpg" alt="шеф баслова арсуна">
+                    <h3>Баслова Арсуна</h3>
+                    <p>Японская кухня, школа в Токио</p>
+                </div>
+                <div class="chef-card">
+                    <img class="chef-avatar" src="photo_2026-10-30_12-15-26.jpg" alt="шеф шарбунаева дарина">
+                    <h3>Шарбунаева Дарина</h3>
+                    <p>Французская выпечка, Париж</p>
+                </div>
+                <div class="chef-card">
+                    <img class="chef-avatar" src="photo_2026-10-02_13-04-03.jpg" alt="шеф багрянцева дарья">
+                    <h3>Дарья Багрянцева</h3>
+                    <p>Русская кухня, домашние рецепты</p>
+                </div>
             </div>
         </section>
 
@@ -157,6 +217,7 @@
             <button class="btn btn-primary" id="modalToForm" data-i18n="modal_btn">Перейти к форме</button>
         </div>
     </div>
+    
     <script src="translations.js"></script>
     <script src="tools.js"></script>
     <script src="filter.js"></script>
