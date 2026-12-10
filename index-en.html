@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taste & Craft — Culinary Masterclasses</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">🍳</span>
+            <span class="logo-text" data-i18n="logo">Taste & Craft</span>
+        </div>
+        <nav class="nav">
+            <a href="#hero" data-i18n="nav_home">Home</a>
+            <a href="#schedule" data-i18n="nav_schedule">Schedule</a>
+            <a href="#chefs" data-i18n="nav_chefs">Chefs</a>
+            <a href="#booking" data-i18n="nav_booking">Booking</a>
+        </nav>
+        
+        <!-- Панель инструментов (Кнопки) -->
+        <div class="tools-panel">
+            <button id="themeToggle" class="tool-btn" title="Toggle theme">🌙</button>
+            <!-- Кнопка переключения языка ведет обратно на русскую версию -->
+            <a href="index.html" class="tool-btn" title="Сменить язык" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">RU</a>
+            <div class="font-controls">
+                <button id="fontDecrease" class="tool-btn" title="Decrease font">A-</button>
+                <button id="fontIncrease" class="tool-btn" title="Increase font">A+</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <h1 data-i18n="hero_title">Culinary Masterclasses</h1>
+                <p data-i18n="hero_desc">Learn to cook from the city's best chefs. Italian, Japanese, French cuisine — choose yours.</p>
+                <a href="#schedule" class="btn btn-primary" data-i18n="hero_btn">View Schedule</a>
+            </div>
+            <div class="hero-image">
+                <div class="hero-emoji">👨‍🍳</div>
+            </div>
+        </section>
+
+        <section class="advantages" id="advantages">
+            <h2 data-i18n="adv_title">Why Us</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">👨‍🍳</div>
+                    <h3 data-i18n="adv_1_title">Experienced Chefs</h3>
+                    <p data-i18n="adv_1_desc">Practicing chefs from world-renowned restaurants.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🥘</div>
+                    <h3 data-i18n="adv_2_title">Fresh Ingredients</h3>
+                    <p data-i18n="adv_2_desc">Everything you need is included in the masterclass price.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3 data-i18n="adv_3_title">Small Groups</h3>
+                    <p data-i18n="adv_3_desc">Up to 8 people — we give attention to everyone.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="schedule" id="schedule">
+            <h2 data-i18n="schedule_title">Masterclass Schedule</h2>
+
+            <div class="filters" id="filters">
+                <button class="filter-btn active" data-cuisine="all" data-i18n="filter_all">All</button>
+                <button class="filter-btn" data-cuisine="italian" data-i18n="filter_italian">Italian</button>
+                <button class="filter-btn" data-cuisine="japanese" data-i18n="filter_japanese">Japanese</button>
+                <button class="filter-btn" data-cuisine="french" data-i18n="filter_french">French</button>
+                <button class="filter-btn" data-cuisine="russian" data-i18n="filter_russian">Russian</button>
+            </div>
+
+            <div class="masterclasses" id="masterclasses">
+                <article class="masterclass-card" data-cuisine="italian">
+                    <div class="mc-badge">Italian</div>
+                    <h3>Handmade Pasta</h3>
+                    <p class="mc-chef">Chef: Tsybikova Altana</p>
+                    <p class="mc-date">📅 December 15, 18:00</p>
+                    <p class="mc-price">2,500 ₽</p>
+                    <button class="btn btn-book" data-title="Handmade Pasta" data-i18n="btn_book">Book Now</button>
+                </article>
+
+                <article class="masterclass-card" data-cuisine="japanese">
+                    <div class="mc-badge">Japanese</div>
+                    <h3>Sushi and Rolls</h3>
+                    <p class="mc-chef">Chef: Baslova Arsuna</p>
+                    <p class="mc-date">📅 December 16, 19:00</p>
+                    <p class="mc-price">3,200 ₽</p>
+                    <button class="btn btn-book" data-title="Sushi and Rolls" data-i18n="btn_book">Book Now</button>
+                </article>
+
+                <article class="masterclass-card" data-cuisine="french">
+                    <div class="mc-badge">French</div>
+                    <h3>Croissants and Baguettes</h3>
+                    <p class="mc-chef">Chef: Sharbunaeva Darina</p>
+                    <p class="mc-date">📅 December 17, 11:00</p>
+                    <p class="mc-price">2,800 ₽</p>
+                    <button class="btn btn-book" data-title="Croissants and Baguettes" data-i18n="btn_book">Book Now</button>
+                </article>
+
+                <article class="masterclass-card" data-cuisine="russian">
+                    <div class="mc-badge">Russian</div>
+                    <h3>Pelmeni and Vareniki</h3>
+                    <p class="mc-chef">Chef: Bagryantseva Darya</p>
+                    <p class="mc-date">📅 December 18, 17:00</p>
+                    <p class="mc-price">2,200 ₽</p>
+                    <button class="btn btn-book" data-title="Pelmeni and Vareniki" data-i18n="btn_book">Book Now</button>
+                </article>
+
+                <article class="masterclass-card" data-cuisine="italian">
+                    <div class="mc-badge">Italian</div>
+                    <h3>Wood-fired Pizza</h3>
+                    <p class="mc-chef">Chef: Tsybikova Altana</p>
+                    <p class="mc-date">📅 December 19, 18:00</p>
+                    <p class="mc-price">2,700 ₽</p>
+                    <button class="btn btn-book" data-title="Wood-fired Pizza" data-i18n="btn_book">Book Now</button>
+                </article>
+
+                <article class="masterclass-card" data-cuisine="japanese">
+                    <div class="mc-badge">Japanese</div>
+                    <h3>Ramen and Broths</h3>
+                    <p class="mc-chef">Chef: Baslova Arsuna</p>
+                    <p class="mc-date">📅 December 20, 19:00</p>
+                    <p class="mc-price">3,000 ₽</p>
+                    <button class="btn btn-book" data-title="Ramen and Broths" data-i18n="btn_book">Book Now</button>
+                </article>
+            </div>
+
+            <p class="empty-message" id="emptyMessage" data-i18n="empty_msg">No masterclasses for this cuisine yet.</p>
+        </section>
+
+        <section class="chefs" id="chefs">
+            <h2 data-i18n="chefs_title">Our Chefs</h2>
+            <div class="chefs-grid">
+                <div class="chef-card">
+                    <img class="chef-avatar" src="photo_2026-11-10_19-31-20.jpg" alt="Chef Tsybikova Altana">
+                    <h3>Tsybikova Altana</h3>
+                    <p>Italian cuisine, 15 years of experience</p>
+                </div>
+                <div class="chef-card">
+                    <img class="chef-avatar" src="photo_2026-11-11_23-03-54.jpg" alt="Chef Baslova Arsuna">
+                    <h3>Baslova Arsuna</h3>
+                    <p>Japanese cuisine, school in Tokyo</p>
+                </div>
+                <div class="chef-card">
+                    <img class="chef-avatar" src="photo_2026-10-30_12-15-26.jpg" alt="Chef Sharbunaeva Darina">
+                    <h3>Sharbunaeva Darina</h3>
+                    <p>French pastry, Paris</p>
+                </div>
+                <div class="chef-card">
+                    <img class="chef-avatar" src="photo_2026-10-02_13-04-03.jpg" alt="Chef Bagryantseva Darya">
+                    <h3>Darya Bagryantseva</h3>
+                    <p>Russian cuisine, homemade recipes</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="booking" id="booking">
+            <h2 data-i18n="booking_title">Book a Masterclass</h2>
+            <form class="booking-form" id="bookingForm" novalidate>
+                <div class="form-group">
+                    <label for="name" data-i18n="label_name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe">
+                    <span class="error" id="nameError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="phone" data-i18n="label_phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-45-67">
+                    <span class="error" id="phoneError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="masterclass" data-i18n="label_mc">Masterclass</label>
+                    <select id="masterclass" name="masterclass">
+                        <option value="" data-i18n="select_placeholder">Select a masterclass</option>
+                        <option value="Паста своими руками">Handmade Pasta</option>
+                        <option value="Суши и роллы">Sushi and Rolls</option>
+                        <option value="Круассаны и багеты">Croissants and Baguettes</option>
+                        <option value="Пельмени и вареники">Pelmeni and Vareniki</option>
+                        <option value="Пицца в дровяной печи">Wood-fired Pizza</option>
+                        <option value="Рамен и бульоны">Ramen and Broths</option>
+                    </select>
+                    <span class="error" id="masterclassError"></span>
+                </div>
+                <button type="submit" class="btn btn-primary" data-i18n="form_submit">Book Now</button>
+            </form>
+            <p class="form-success" id="formSuccess" data-i18n="form_success">Thank you! We will contact you to confirm.</p>
+        </section>
+    </main>
+
+    <footer class="footer" id="contacts">
+        <div class="footer-col">
+            <h3 data-i18n="footer_brand">Taste & Craft</h3>
+            <p data-i18n="footer_desc">Culinary masterclasses for all levels.</p>
+        </div>
+        <div class="footer-col">
+            <h3 data-i18n="footer_contacts">Contacts</h3>
+            <p>📞 +1 (555) 123-45-67</p>
+            <p>✉️ info@taste-craft.com</p>
+            <p>📍 Moscow, Culinary St., 12</p>
+        </div>
+        <div class="footer-col">
+            <h3 data-i18n="footer_social">Social Media</h3>
+            <p>VK · Telegram · YouTube</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+            <h2 data-i18n="modal_title">Book a Masterclass</h2>
+            <p id="modalText" data-i18n="modal_desc">You are booking a masterclass.</p>
+            <button class="btn btn-primary" id="modalToForm" data-i18n="modal_btn">Go to Form</button>
+        </div>
+    </div>
+    
+    <!-- Подключаем те же скрипты, чтобы работали темы и шрифты -->
+    <script src="translations.js"></script>
+    <script src="tools.js"></script>
+    <script src="filter.js"></script>
+</body>
+</html>
